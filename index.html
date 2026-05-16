@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শুভ জন্মদিন সিথি!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fedacc, #fdcdde, #cee5f2);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .cake {
+            font-size: 60px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            color: #ff4a7d;
+            font-size: 2.5rem;
+            margin: 20px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff4a7d, #ff758c);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(255, 74, 125, 0.4);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 74, 125, 0.6);
+        }
+
+        /* Confetti Effect */
+        .confetti {
+            position: absolute;
+            top: -20px;
+            z-index: 5;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="cake">🎂🎉</div>
+        <h1>শুভ জন্মদিন, সিথি!</h1>
+        <p>
+            আজকের এই বিশেষ দিনে তোকে জানাই অনেক অনেক শুভেচ্ছা ও ভালোবাসা। 
+            তোর জীবনের প্রতিটি মুহূর্ত সুখে, শান্তিতে এবং সাফল্যে ভরে উঠুক। 
+            সবসময় এভাবেই হাসিখুশি থাকিস! 💖
+        </p>
+        <button class="btn" id="celebrateBtn">এখানে চাপ দাও! ✨</button>
+    </div>
+
+    <script>
+        function createConfetti() {
+            const colors = ['#ff4a7d', '#ff758c', '#f2d74e', '#2ecc71', '#3498db', '#9b59b6'];
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            
+            // Random styling
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            const size = Math.random() * 8 + 6;
+            confetti.style.width = size + 'px';
+            confetti.style.height = size + 'px';
+            
+            confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+            confetti.style.opacity = Math.random();
+            
+            document.body.appendChild(confetti);
+            
+            // Remove after animation ends
+            setTimeout(() => {
+                confetti.remove();
+            }, 4000);
+        }
+
+        function celebrate() {
+            // Create a burst of confetti
+            for (let i = 0; i < 100; i++) {
+                setTimeout(createConfetti, i * 25);
+            }
+        }
+
+        // Attach event listener directly to avoid browser blocks
+        document.getElementById('celebrateBtn').addEventListener('click', celebrate);
+
+        // Auto-start some confetti on load
+        window.addEventListener('DOMContentLoaded', () => {
+            for (let i = 0; i < 25; i++) {
+                setTimeout(createConfetti, i * 150);
+            }
+        });
+    </script>
+</body>
+</html>
